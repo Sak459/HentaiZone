@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <title>Rakuen Anime</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080808;
+      --surface: #151515;
+      --surface-light: #202020;
+      --accent: #ff3c78;
+      --text: #ffffff;
+      --muted: #999999;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      padding-bottom: 90px;
+      font-family: Arial, sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    img {
+      -webkit-user-drag: none;
+      user-drag: none;
+      pointer-events: none;
+    }
+
+    /* ENCABEZADO */
+
+    .home-header {
+      width: 100%;
+      padding: 22px 16px 18px;
+      background: linear-gradient(180deg, #171717 0%, var(--bg) 100%);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 1.95rem;
+      font-weight: 900;
+      letter-spacing: -0.7px;
+      color: white;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-icon {
+       width: 52px;
+       height: 52px;
+       display: flex;
+       align-items: center;
+       justify-content: center;
+       background: linear-gradient(145deg, #252025, #191519);
+       border: 1px solid rgba(255,60,120,.22);
+       border-radius: 14px;
+       color: var(--accent);
+       box-shadow: 0 4px 14px rgba(255,60,120,.10);
+    }
+
+    .header-icon svg {
+      width: 23px;
+      height: 23px;
+      display: block;
+   }
+
+    .welcome {
+      max-width: 1000px;
+      margin: 20px auto 0;
+    }
+
+    .welcome h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    /* CONTENEDOR */
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 12px;
+      position: relative;
+    }
+
+    /* CATEGORÍAS */
+
+    .category-section {
+      margin-top: 23px;
+    }
+
+    .category-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 13px;
+      padding: 0 2px;
+    }
+
+    .category-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .category-title::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 21px;
+      border-radius: 5px;
+      background: var(--accent);
+    }
+
+    .category-label {
+      color: var(--muted);
+      font-size: 0.72rem;
+    }
+
+    /* CARRUSEL */
+
+    .series-list {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 2px 12px;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .series-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .series-card {
+      position: relative;
+      width: 140px;
+      flex: 0 0 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .series-card a {
+      width: 100%;
+      display: block;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .poster-wrapper {
+      width: 100%;
+      height: 205px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid #292929;
+    }
+
+    .poster-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .series-card a:active .poster-wrapper img {
+      transform: scale(0.96);
+    }
+
+    .series-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 8px;
+      color: #e5e5e5;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    /* CARRUSEL DE ESTRENOS */
+
+    .recientes .series-card {
+      width: 205px;
+      flex-basis: 205px;
+    }
+
+    .recientes .poster-wrapper {
+      height: 120px;
+      border-radius: 12px;
+    }
+
+    .recientes .poster-wrapper img {
+      object-fit: cover;
+    }
+
+    .recientes .series-title {
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    /* ETIQUETAS */
+
+    .badge-new {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 5;
+      background: var(--accent);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.4);
+      pointer-events: none;
+    }
+
+    /* ANUNCIO */
+
+    .custom-ad-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 25px auto 15px;
+      padding: 0 12px;
+      position: relative;
+    }
+
+    .fake-banner {
+      width: 100%;
+      display: block;
+      border-radius: 13px;
+      pointer-events: none;
+    }
+
+    #ad-wrapper {
+      position: absolute;
+      top: 0;
+      left: 12px;
+      right: 12px;
+      bottom: 0;
+      z-index: 5;
+      opacity: 0.01;
+    }
+
+    #ad-container {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+
+    #ad-container * {
+      -webkit-user-drag: none;
+    }
+
+    /* MENÚ INFERIOR - ESTILO CONCEPTUAL */
+
+.bottom-menu {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #151515;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid #292929;
+  z-index: 1000;
+}
+
+.bottom-menu a {
+  flex: 1;
+  height: 100%;
+  color: #888888;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.bottom-menu a i {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  border-radius: 12px;
+  color: #888888;
+  transition: all 0.2s ease;
+}
+
+/* ELEMENTO SELECCIONADO */
+
+.bottom-menu a.active {
+  color: #ff3c78;
+}
+
+.bottom-menu a.active i {
+  background: #482033;
+  color: #ff3c78;
+}
+
+/* MENÚ DESACTIVADO */
+
+.bottom-menu.disabled {
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+    /* MODAL SIN CONEXIÓN */
+
+    #offlineModal .modal-content {
+      background: #1b1b1b;
+      color: white;
+      border: 1px solid #333;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 0 30px rgba(255,60,120,0.12);
+    }
+
+    #offlineModal .modal-body i {
+      color: var(--accent);
+    }
+
+    #offlineModal .modal-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    #offlineModal p {
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    .modal-backdrop.show {
+      opacity: 0.85 !important;
+      background: #000 !important;
+      z-index: 1050;
+    }
+
+    /* TOAST */
+
+    #reconnect-toast {
+      background: #202020;
+      border: 1px solid #333 !important;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      min-width: 260px;
+      max-width: 90vw;
+      font-weight: 600;
+      font-size: 0.9rem;
+      z-index: 12000;
+    }
+
+    /* RESPONSIVE */
+
+    @media (min-width: 600px) {
+      .home-header {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+
+      .container {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .series-card {
+        width: 155px;
+        flex-basis: 155px;
+      }
+
+      .poster-wrapper {
+        height: 225px;
+      }
+
+      .recientes .series-card {
+        width: 230px;
+        flex-basis: 230px;
+      }
+
+      .recientes .poster-wrapper {
+        height: 135px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header class="home-header">
+  <div class="header-top">
+    <div class="logo">Hentai <span>Zone</span></div>
+    <div class="header-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="4em" height="4em" viewBox="0 0 24 24">
+        <path d="M0 0h24v24H0z" fill="none" />
+        <g fill="none">
+          <path fill="currentColor" d="M4.24 10.83c0-4.74 0-7.11 1.53-7.97s3.55.38 7.6 2.85l1.91 1.17c3.75 2.3 5.62 3.44 5.62 5.12s-1.87 2.83-5.62 5.12l-1.91 1.17C9.32 20.76 7.3 22 5.77 21.14s-1.53-3.23-1.53-7.97z" opacity=".2" />
+          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.24 10.83c0-4.74 0-7.11 1.53-7.97s3.55.38 7.6 2.85l1.91 1.17c3.75 2.3 5.62 3.44 5.62 5.12s-1.87 2.83-5.62 5.12l-1.91 1.17C9.32 20.76 7.3 22 5.77 21.14s-1.53-3.23-1.53-7.97z" />
+        </g>
+      </svg>
+
+    </div>
+  </div>
+</header>
+
+  <!-- CONTENIDO -->
+
+  <main class="container">
+
+    <!-- ESTRENOS -->
+
+    <section class="category-section">
+      <div class="category-heading">
+        <h2 class="category-title">Estrenos</h2>
+        <span class="category-label">Últimos episodios</span>
+      </div>
+
+      <div class="series-list recientes">              
+                               
+        <div class="series-card">
+          <div class="badge-new">Episodio 2</div>
+          <a href="https://voe.sx/e/byogcefm1nf1">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/1mC2vXVcazUjp2qm2mawHbnlxJd.jpg"
+                alt="Sare Tsuma wa Ubawaretai">
+            </div>
+            <div class="series-title">Sare Tsuma wa Ubawaretai</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 3</div>
+          <a href="https://voe.sx/e/i58s74ngc1xh">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/mtCuPym7y5P7PpdOVIDwrEoJHIQ.jpg"
+                alt="Muramata-san no Aijou">
+            </div>
+            <div class="series-title">Muramata-san no Aijou</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 1</div>
+          <a href="https://voe.sx/e/pgmpvawcqqpo">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/2ABWN7yCdA1Z9dsd5GhmgOyAW44.jpg"
+                alt="Ochiru Part Tsuma: Toshishita Otoko to no Jouji ni Oboreta Hate ni…">
+            </div>
+            <div class="series-title">Ochiru Part Tsuma: Toshishita Otoko to no Jouji ni Oboreta Hate ni…</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 2</div>
+          <a href="https://voe.sx/e/tdlbqhhxe56a">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/by3ZAngyJASBhfyzIC9KpBmTyhF.jpg"
+                alt="NTR Kishi">
+            </div>
+            <div class="series-title">NTR Kishi</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 1</div>
+          <a href="https://ryderjet.com/embed/i5puv6cvg8zb">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/5YWFXVkRIjXAvzY35xRKLBiPkpk.jpg"
+                alt="Majime na Kimi ni Hamaru Karada The Animation">
+            </div>
+            <div class="series-title">Majime na Kimi ni Hamaru Karada The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 8</div>
+          <a href="https://voe.sx/e/jt6bwyalwvcp">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/4E8BJMdkKaRiKnIJf8q5ZxceJl9.jpg"
+                alt="Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa">
+            </div>
+            <div class="series-title">Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 2</div>
+          <a href="https://voe.sx/e/os4b51y5er39">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/8FxnyDW6n8ezvlr2d5WgiNfgbNU.jpg"
+                alt="Otonari no Nie">
+            </div>
+            <div class="series-title">Otonari no Nie</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 1</div>
+          <a href="https://voe.sx/e/nsac8i0aup65">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/8FxnyDW6n8ezvlr2d5WgiNfgbNU.jpg"
+                alt="Otonari no Nie">
+            </div>
+            <div class="series-title">Otonari no Nie</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 7</div>
+          <a href="https://voe.sx/e/dvi5s4soh20w">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/uf6sJMh6lXMAPSpX7mZr61jrZcB.jpg"
+                alt="Mouse Cursor de Genjitsu o Sousa Dekiru You ni Natta no de, Onnanoko o Ippai Click Shimasu">
+            </div>
+            <div class="series-title">Mouse Cursor de Genjitsu o Sousa Dekiru You ni Natta no de, Onnanoko o Ippai Click Shimasu</div>
+          </a>
+        </div> 
+        <div class="series-card">
+          <div class="badge-new">Episodio 7</div>
+          <a href="https://voe.sx/e/lzmes8jvioem">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/4E8BJMdkKaRiKnIJf8q5ZxceJl9.jpg"
+                alt="Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa">
+            </div>
+            <div class="series-title">Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa</div>
+          </a>
+        </div> 
+        <div class="series-card">
+          <div class="badge-new">Episodio 6</div>
+          <a href="https://voe.sx/e/xz0hz2tpvqjy">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/4E8BJMdkKaRiKnIJf8q5ZxceJl9.jpg"
+                alt="Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa">
+            </div>
+            <div class="series-title">Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 6</div>
+          <a href="https://voe.sx/e/wfw4yoxei4io">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/uf6sJMh6lXMAPSpX7mZr61jrZcB.jpg"
+                alt="Mouse Cursor de Genjitsu o Sousa Dekiru You ni Natta no de, Onnanoko o Ippai Click Shimasu">
+            </div>
+            <div class="series-title">Mouse Cursor de Genjitsu o Sousa Dekiru You ni Natta no de, Onnanoko o Ippai Click Shimasu</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 3</div>
+          <a href="https://voe.sx/e/9ki0x5euskzf">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/zErL8K5sxHrVv4j9ui6PM1kXBHI.jpg"
+                alt="Mujikaku na Osananajimi to Kyoumi Honi de Yattemitara The Animation">
+            </div>
+            <div class="series-title">Mujikaku na Osananajimi to Kyoumi Honi de Yattemitara The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Episodio 4</div>
+          <a href="https://voe.sx/e/uhzazho2jiop">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/xqJu7quZl1Cw4aAa3ums4UUTsPz.jpg"
+                alt="So_low">
+            </div>
+            <div class="series-title">So_low</div>
+          </a>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- RECIENTES -->
+
+    <section class="category-section">
+      <div class="category-heading">
+        <h2 class="category-title">Recientes</h2>
+        <span class="category-label">Agregados recientemente</span>
+      </div>
+
+      <div class="series-list">
+
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai650.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/3BHVJX4mPKf0244fMlrLUadgLn9.jpg"
+                alt="Ochiru Part Tsuma: Toshishita Otoko to no Jouji ni Oboreta Hate ni…">
+            </div>
+            <div class="series-title">Ochiru Part Tsuma: Toshishita Otoko to no Jouji ni Oboreta Hate ni…</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai649.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/AsIA3Lua8GUMkvCcMP0twJaydse.jpg"
+                alt="Majime na Kimi ni Hamaru Karada The Animation">
+            </div>
+            <div class="series-title">Majime na Kimi ni Hamaru Karada The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai648.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/ueR97xc8rqpvGlmYlPunwcZy4eg.jpg"
+                alt="Otonari no Nie">
+            </div>
+            <div class="series-title">Otonari no Nie</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai647.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/kYLH2w0ojtjJgnJZMr00GyMuzBL.jpg"
+                alt="Hitori Tsuma">
+            </div>
+            <div class="series-title">Hitori Tsuma</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai645.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/gBTscSOdFqQzpJGvazskNByaHV1.jpg"
+                alt="NTR Kishi">
+            </div>
+            <div class="series-title">NTR Kishi</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai644.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/9pKZjOiJ7aaA4gMGkcXPJZELXY2.jpg"
+                alt="Muramata-san no Aijou">
+            </div>
+            <div class="series-title">Muramata-san no Aijou</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai643.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/wrqnMRBnh5L2BTTLYUBrkF1L1vh.jpg"
+                alt="Mujikaku na Osananajimi to Kyoumi Honi de Yattemitara The Animation">
+            </div>
+            <div class="series-title">Mujikaku na Osananajimi to Kyoumi Honi de Yattemitara The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai534.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/d2AXekwOKH5bIQnlD5oeP15TPIk.jpg"
+                alt="Netorareta Bakunyuu Tsuma-tachi 2">
+            </div>
+            <div class="series-title">Netorareta Bakunyuu Tsuma-tachi 2</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai550.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/qxromWcA2F2D5Hy1QG68M5tWzQd.jpg"
+                alt="Oushun Jogakuen no Danyuu">
+            </div>
+            <div class="series-title">Oushun Jogakuen no Danyuu</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai581.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/1qmyS9zOskTN8sr5UnqlU0PsSNE.jpg"
+                alt="Sare Tsuma wa Ubawaretai">
+            </div>
+            <div class="series-title">Sare Tsuma wa Ubawaretai</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai562.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/tgEeBiZtoprLvth2LZvYDCeMOYx.jpg"
+                alt="Pure x Holic: Junketsu Otome to Konin Kankei!? The Animation">
+            </div>
+            <div class="series-title">Pure x Holic: Junketsu Otome to Konin Kankei!? The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai642.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/dYJOSnFf9O9hDcTbSyZPQb5Xnb8.jpg"
+                alt="Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa">
+            </div>
+            <div class="series-title">Hitozukiai ga Nigate na Miboujin no Yukionna-san to Noroi no Yubiwa</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai494.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/ydNCpPX8sMaHBcVQcLv2PoMjyMk.jpg"
+                alt="Kanojo Saimin">
+            </div>
+            <div class="series-title">Kanojo Saimin</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai400.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/zMCjPkuQOYRBYQBRQHo6l9sURJF.jpg"
+                alt="Deco x Deco">
+            </div>
+            <div class="series-title">Deco x Deco</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai464.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/jurgwTEeKgXOkubTrOC9EO1FDjI.jpg"
+                alt="Harem Shima e Youkoso!">
+            </div>
+            <div class="series-title">Harem Shima e Youkoso!</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai641.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/vifNrALHUsHq81JIBcVnBy9dBQ6.jpg"
+                alt="Juurin Oukoku">
+            </div>
+            <div class="series-title">Juurin Oukoku</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai468.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/yyKKBIAYpqdgDo9n4yByYLWau5F.jpg"
+                alt="Inaka ni wa Kore Kurai Shika Goraku ga Nai">
+            </div>
+            <div class="series-title">Inaka ni wa Kore Kurai Shika Goraku ga Nai</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai465.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/fj2fmKBmoUKwlnn7TKL7vGXhEbh.jpg"
+                alt="Hamehara: Sore Sekuhara desu!">
+            </div>
+            <div class="series-title">Hamehara: Sore Sekuhara desu!</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="CatalogoHent/Hentai535.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/7SlVs7Tz3UbGghfvTH5RvrpodT1.jpg"
+                alt="Nuki Nuki Zupposism">
+            </div>
+            <div class="series-title">Nuki Nuki Zupposism</div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HENTAI LATINO -->
+
+    <section class="category-section">
+      <div class="category-heading">
+        <h2 class="category-title">Hentai Latino</h2>
+        <span class="category-label">Series con Audio Latino</span>
+      </div>
+
+      <div class="series-list">
+
+        <div class="series-card">
+          <a href="HentaiLat/HenLa068.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/nEXRkVdLWJlUlq7wub7oG0jyLl2.jpg"
+                alt="Shinseki no Ko to O Tomari da Kara">
+            </div>
+            <div class="series-title">Shinseki no Ko to O Tomari da Kara</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa001.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/t5hPL0gOoTyBFPvzdefPcqEeHx3.jpg"
+                alt="Ane wa Yan Mama Junyuu Chuu">
+            </div>
+            <div class="series-title">Ane wa Yan Mama Junyuu Chuu</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa002.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/MZVgsMXNzDRfmRJ1hPHMn97rnr.jpg"
+                alt="Itadaki! Seieki">
+            </div>
+            <div class="series-title">Itadaki! Seieki</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa003.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/4QZEWfL34hYW845iiJZCaj522WB.jpg"
+                alt="Overflow">
+            </div>
+            <div class="series-title">Overflow</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa004.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/ybcSDAHvjVq0br9auUIoqYC44al.jpg"
+                alt="Imaizumin-chi wa Douyara Gal no Tamariba ni Natteru Rashii">
+            </div>
+            <div class="series-title">Imaizumin-chi wa Douyara Gal no Tamariba ni Natteru Rashii</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa005.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/5kdFJzQpFErFKF5sjO9slXo24j6.jpg"
+                alt="Uchi no Otouto Maji de Dekain Dakedo Mi ni Konai?">
+            </div>
+            <div class="series-title">Uchi no Otouto Maji de Dekain Dakedo Mi ni Konai?</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HentaiLat/HenLa006.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/fu19rN3cEKVillGJiNUGy7kr5L7.jpg"
+                alt="Kaede to Suzu The Animation">
+            </div>
+            <div class="series-title">Kaede to Suzu The Animation</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="HenLat.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://appassets.androidplatform.net/assets/images/vermas.jpeg"
+                alt="Ver Más">
+            </div>
+            <div class="series-title">Ver Más</div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ANIME -->
+
+    <section class="category-section">
+      <div class="category-heading">
+        <h2 class="category-title">Anime</h2>
+        <span class="category-label">Sección de Animes</span>
+      </div>
+
+      <div class="series-list">
+
+        <div class="series-card">
+          <div class="badge-new">Latino</div>
+          <a href="Anime/Anime020.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg"
+                alt="Dragon Ball Super: Beerus">
+            </div>
+            <div class="series-title">Dragon Ball Super: Beerus</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Subtitulado</div>
+          <a href="Anime/Anime021.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/n7C1Y1GnZ23IKVblNwiYVrymA4N.jpg"
+                alt="Seitokai ni mo Ana wa Aru!">
+            </div>
+            <div class="series-title">Seitokai ni mo Ana wa Aru!</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Latino</div>
+          <a href="Anime/Anime001.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/cHhJzdUGcEBq6av4wr9jsIvUITH.jpg"
+                alt="Sousou no Frieren 2nd Season">
+            </div>
+            <div class="series-title">Sousou no Frieren 2nd Season</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Subtitulado</div>
+          <a href="Anime/Anime002.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/8s1Cym5F7EesthvaLMDvi6DpMK5.jpg"
+                alt="Solo Leveling 2nd Season">
+            </div>
+            <div class="series-title">Solo Leveling 2nd Season</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Latino</div>
+          <a href="Anime/Anime003.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/pHyxb2RV5wLlboAwm9ZJ9qTVEDw.jpg"
+                alt="Chainsaw Man Movie: Reze-hen">
+            </div>
+            <div class="series-title">Chainsaw Man Movie: Reze-hen</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Subtitulado</div>
+          <a href="Anime/Anime004.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/k8bh5mvHDx3czHSF56v9lRyulLC.jpg"
+                alt="Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku">
+            </div>
+            <div class="series-title">Yuusha-kei ni Shosu: Choubatsu Yuusha 9004-tai Keimu Kiroku</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Latino</div>
+          <a href="Anime/Anime005.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/8tpLyWAmYhe1D0d62gV3CWFDu2f.jpg"
+                alt="Dragon Ball Daima">
+            </div>
+            <div class="series-title">Dragon Ball Daima</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Latino</div>
+          <a href="Anime/Anime006.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/gzs2XMWatrPjVJputJUugbKA4Z.jpg"
+                alt="Shingeki no Kyojin Movie: Kanketsu-hen - The Last Attack">
+            </div>
+            <div class="series-title">Shingeki no Kyojin Movie: Kanketsu-hen - The Last Attack</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <div class="badge-new">Subtitulado</div>
+          <a href="Anime/Anime018.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://image.tmdb.org/t/p/w500/AojgldgsOlzZV8ahyOzaiAjJWvV.jpg"
+                alt="Dragon Ball Super: Beerus">
+            </div>
+            <div class="series-title">Dragon Ball Super: Beerus</div>
+          </a>
+        </div>
+        <div class="series-card">
+          <a href="BuscAni.html">
+            <div class="poster-wrapper">
+              <img
+                src="https://appassets.androidplatform.net/assets/images/vermas.jpeg"
+                alt="Ver Más">
+            </div>
+            <div class="series-title">Ver Más</div>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+<!-- ANUNCIO -->
+
+<div class="custom-ad-container">
+
+  <img
+          class="fake-banner"
+          src="https://appassets.androidplatform.net/assets/images/fake-banner.png"
+          alt="Publicidad">
+
+  <div id="ad-wrapper"></div>
+
+</div>
+
+<!-- MENÚ INFERIOR -->
+
+<nav class="bottom-menu">
+
+  <a href="" class="active">
+    <i class="fa-solid fa-house-chimney"></i>
+    <span>Inicio</span>
+  </a>
+
+  <a href="Buscar.html">
+    <i class="fa-mosaic fa-solid fa-magnifying-glass"></i>
+    <span>Explorar</span>
+  </a>
+
+  <a href="Favori.html">
+    <i class="fa-jelly-fill fa-regular fa-heart"></i>
+    <span>Favoritos</span>
+  </a>
+
+  <a href="Info.html">
+    <i class="fa-regular fa-circle-question"></i>
+    <span>Información</span>
+  </a>
+
+</nav>
+
+<!-- MODAL SIN CONEXIÓN -->
+
+<div
+        class="modal fade"
+        id="offlineModal"
+        tabindex="-1"
+        aria-labelledby="offlineModalLabel"
+        aria-hidden="true"
+        data-bs-backdrop="static"
+        data-bs-keyboard="false">
+
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+
+      <div class="modal-body">
+        <i class="fas fa-wifi-slash fa-3x mb-3"></i>
+
+        <h5 class="modal-title mb-3">
+          Sin conexión a Internet
+        </h5>
+
+        <p>
+          Revisa tu conexión y vuelve a intentarlo.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST RECONEXIÓN -->
+
+<div class="position-fixed bottom-0 start-50 translate-middle-x mb-5"
+     style="z-index:12000;">
+
+  <div
+          id="reconnect-toast"
+          class="toast align-items-center text-white border-0"
+          role="alert"
+          aria-live="assertive"
+          aria-atomic="true">
+
+    <div class="d-flex">
+
+      <div class="toast-body d-flex align-items-center gap-2">
+        <i class="fas fa-check-circle"></i>
+        Conexión restablecida
+      </div>
+
+      <button
+              type="button"
+              class="btn-close btn-close-white me-2 m-auto"
+              data-bs-dismiss="toast"
+              aria-label="Cerrar">
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<!-- BOOTSTRAP -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- CONEXIÓN -->
+
+<script>
+  const offlineModal = new bootstrap.Modal(
+    document.getElementById('offlineModal')
+  );
+
+  const reconnectToast = new bootstrap.Toast(
+    document.getElementById('reconnect-toast'),
+    { delay: 3000 }
+  );
+
+  const bottomMenu = document.querySelector('.bottom-menu');
+
+  function setMenuDisabled(state) {
+    bottomMenu.classList.toggle('disabled', state);
+  }
+
+  function checkConnection() {
+    if (!navigator.onLine) {
+      offlineModal.show();
+      setMenuDisabled(true);
+    } else {
+      offlineModal.hide();
+      setMenuDisabled(false);
+    }
+  }
+
+  window.addEventListener('offline', () => {
+    offlineModal.show();
+    setMenuDisabled(true);
+  });
+
+  window.addEventListener('online', () => {
+    offlineModal.hide();
+    reconnectToast.show();
+    setMenuDisabled(false);
+  });
+
+  window.addEventListener('load', checkConnection);
+</script>
+
+<!-- PUBLICIDAD -->
+
+<script>
+  function loadAd() {
+    const container = document.getElementById("ad-wrapper");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    const adWidth = window.innerWidth < 520 ? 320 : 500;
+    const adHeight = window.innerWidth < 520 ? 55 : 80;
+
+    const script1 = document.createElement("script");
+
+    script1.innerHTML = `
+      atOptions = {
+        'key': 'ccb7d23a9f7a6eeca31298ea3d62a03f',
+        'format': 'iframe',
+        'height': ${adHeight},
+        'width': ${adWidth},
+        'params': {}
+      };
+    `;
+
+    const script2 = document.createElement("script");
+
+    script2.src =
+      "https://www.highperformanceformat.com/ccb7d23a9f7a6eeca31298ea3d62a03f/invoke.js";
+
+    container.appendChild(script1);
+    container.appendChild(script2);
+  }
+
+  loadAd();
+
+  let resizeTimer;
+
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(loadAd, 500);
+  });
+</script>
+
+<!-- BLOQUEO DE SELECCIÓN Y ARRASTRE -->
+
+<script>
+  document.addEventListener("dragstart", event => {
+    event.preventDefault();
+  });
+
+  document.addEventListener("selectstart", event => {
+    event.preventDefault();
+  });
+</script>
+
+<!-- RECORTAR TÍTULOS LARGOS -->
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+
+    document.querySelectorAll(".series-title").forEach(titulo => {
+
+      const texto = titulo.textContent.trim();
+
+      if (texto.length > 30) {
+        titulo.textContent =
+          texto.substring(0, 30).trim() + "...";
+      }
+
+    });
+
+  });
+</script>
+
+<!-- SCRIPT DE PUBLICIDAD ADICIONAL -->
+
+<script src="https://pl29062337.profitablecpmratenetwork.com/e5/ef/1f/e5ef1f01266a4ac20b8edfb4cfd1565d.js"></script>
+
+</body>
+</html>
